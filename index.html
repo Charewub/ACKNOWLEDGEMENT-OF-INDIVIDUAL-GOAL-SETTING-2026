@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACKNOWLEDGEMENT OF INDIVIDUAL GOAL SETTING 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: #f8f9fa;
+            color: #212529;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .control-panel {
+            width: 100%;
+            max-width: 800px;
+            background: #ffffff;
+            padding: 15px 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .panel-title {
+            font-size: 13px;
+            color: #6c757d;
+        }
+        .btn-print {
+            background-color: #e31837;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-family: 'Kanit', sans-serif;
+            font-weight: 500;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-print:hover {
+            background-color: #b31027;
+        }
+        .btn-print:disabled {
+            background-color: #f5a6b1;
+            cursor: not-allowed;
+        }
+        .form-container {
+            width: 100%;
+            max-width: 800px;
+            background: #ffffff;
+            padding: 50px 70px;
+            border-radius: 2px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #e31837;
+            padding-bottom: 25px;
+        }
+        .logo {
+            max-width: 95px;
+            height: auto;
+            margin-bottom: 15px;
+        }
+        h2 {
+            margin: 0;
+            font-size: 22px;
+            color: #e31837;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+        .memo-info {
+            width: 100%;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+        .memo-row {
+            display: flex;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+        .memo-label {
+            font-weight: 500;
+            width: 90px;
+            color: #495057;
+        }
+        .input-memo {
+            border: none;
+            border-bottom: 1px dashed #adb5bd;
+            font-family: 'Kanit', sans-serif;
+            font-size: 15px;
+            padding: 4px 10px;
+            flex-grow: 1;
+            outline: none;
+            color: #212529;
+            background-color: #fffbe6; /* Screen Highlight */
+            border-radius: 4px 4px 0 0;
+            transition: all 0.2s;
+        }
+        .input-memo:focus {
+            border-bottom-color: #e31837;
+            background-color: #fff9db;
+        }
+        input[type="date"].input-memo {
+            cursor: pointer;
+        }
+        select.input-memo {
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg fill='%236c757d' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>");
+            background-repeat: no-repeat;
+            background-position-x: 99%;
+            background-position-y: 50%;
+            padding-right: 25px;
+        }
+        .content {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #212529;
+            text-align: justify;
+            font-weight: 300;
+        }
+        .content p {
+            margin: 12px 0;
+        }
+        .revision-section {
+            margin: 25px 0;
+        }
+        .revision-row {
+            margin-bottom: 12px;
+            font-weight: 400;
+        }
+        .input-inline {
+            border: none;
+            border-bottom: 1px dashed #adb5bd;
+            font-family: 'Kanit', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 2px 10px;
+            width: 250px;
+            outline: none;
+            color: #e31837;
+            text-align: center;
+            background-color: #fffbe6; /* Screen Highlight */
+            border-radius: 4px 4px 0 0;
+            transition: all 0.2s;
+        }
+        .input-inline:focus {
+            border-bottom-color: #e31837;
+            background-color: #fff9db;
+        }
+        .acknowledgment-title {
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #e31837;
+            margin-top: 25px;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+        }
+        .signature-container {
+            margin-top: 50px;
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+        }
+        .signature-row {
+            display: table-row;
+        }
+        .signature-box {
+            display: table-cell;
+            width: 50%;
+            text-align: center;
+            vertical-align: top;
+            padding: 0 15px;
+        }
+        .signature-line {
+            width: 85%;
+            margin: 40px auto 12px auto;
+            border-bottom: 1px dashed #adb5bd;
+        }
+        .name-title-block {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.6;
+            text-align: center;
+        }
+        .fixed-name {
+            font-weight: 500;
+            color: #212529;
+            margin: 4px 0;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .fixed-title {
+            color: #6c757d;
+            font-size: 13px;
+        }
+
+        /* 🖨️ PRINT OPTIMIZATION (Single Page A4 Control) */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 12mm 15mm 15mm 15mm;
+            }
+            html, body {
+                background-color: #ffffff;
+                padding: 0;
+                margin: 0;
+            }
+            .control-panel {
+                display: none !important;
+            }
+            .form-container {
+                box-shadow: none;
+                padding: 0px 5px;
+                width: 100%;
+                max-width: 100%;
+            }
+            .header {
+                margin-bottom: 25px !important;
+                padding-bottom: 15px !important;
+            }
+            .memo-info {
+                margin-bottom: 20px !important;
+            }
+            .memo-row {
+                margin-bottom: 6px !important;
+            }
+            .input-memo {
+                border-bottom: none !important;
+                background-color: transparent !important;
+                padding: 0 !important;
+            }
+            .input-inline {
+                border: none !important;
+                border-bottom: 1px solid #212529 !important;
+                background-color: transparent !important;
+                padding: 0 5px !important;
+                color: #212529 !important;
+                border-radius: 0 !important;
+            }
+            .content {
+                font-size: 14px !important;
+                line-height: 1.6 !important;
+            }
+            .content p {
+                margin: 10px 0 !important;
+            }
+            .revision-section {
+                margin: 15px 0 !important;
+            }
+            .acknowledgment-title {
+                margin-top: 15px !important;
+            }
+            .signature-container {
+                margin-top: 35px !important;
+                page-break-inside: avoid;
+            }
+            .signature-line {
+                margin: 30px auto 8px auto !important;
+            }
+            input[type="date"]::-webkit-calendar-picker-indicator {
+                display: none;
+                -webkit-appearance: none;
+            }
+            select.input-memo {
+                background-image: none !important;
+                appearance: none !important;
+                -webkit-appearance: none !important;
+            }
+            input::placeholder {
+                color: transparent !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="control-panel">
+    <div class="panel-title">Interactive Mode: All fields are required to submit. Form automatically constrained to a single A4 page.</div>
+    <button class="btn-print" id="printBtn" onclick="saveDataAndPrint()">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="vertical-align: middle;">
+            <path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1"/>
+        </svg>
+        <span id="btnText">Print / Export to PDF</span>
+    </button>
+</div>
+
+<div class="form-container">
+    
+    <div class="header">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/AirAsia_New_Logo.svg/330px-AirAsia_New_Logo.svg.png" alt="AirAsia Logo" class="logo">
+        <h2>ACKNOWLEDGEMENT OF INDIVIDUAL GOAL SETTING 2026</h2>
+    </div>
+
+    <div class="memo-info">
+        <div class="memo-row">
+            <span class="memo-label">Employee:</span>
+            <input type="text" id="empName" class="input-memo" placeholder="Employee Name">
+        </div>
+        <div class="memo-row">
+            <span class="memo-label">Position:</span>
+            <select id="empPosition" class="input-memo">
+                <option value="" disabled selected>-- Select Position --</option>
+                <option value="Manager, Learning Partner">Manager, Learning Partner</option>
+                <option value="Assistant Manager, Learning Partner">Assistant Manager, Learning Partner</option>
+            </select>
+        </div>
+        <div class="memo-row">
+            <span class="memo-label">Date:</span>
+            <input type="date" id="docDate" class="input-memo">
+        </div>
+    </div>
+
+    <div class="content">
+        <p>
+            Following the discussions and alignment meetings conducted since the beginning of 2026, it was communicated and mutually understood that the sales targets for 2026 would continue from the previous year’s direction. <span id="dynamicInitialTarget" style="font-weight: 400;"></span>
+        </p>
+        <p>
+            The above targets had been informally acknowledged and agreed upon through the relevant meetings earlier this year. However, due to the postponement of goal setting in the PMS cycle, the targets had not yet been formally recorded in the system.
+        </p>
+        <p>
+            In order to ensure clear direction, proper target alignment, effective performance management, and year-end performance evaluation, it is therefore necessary to formally document and acknowledge the agreed sales target in writing which will be subsequently transfered to the mentioned system.
+        </p>
+        <p>
+            However, with reference to the current economic challenges influenced by the ongoing geopolitical situation, it was communicated and concluded in the meeting to reduce the sales target by approximately 25%–30%. The employee has been informed of and acknowledges the revised target and related expectations as follows:
+        </p>
+
+        <div class="acknowledgment-title">Revised Sales Target and Key Sales Activity</div>
+        
+        <div class="revision-section">
+            <div class="revision-row">
+                Your sales target: THB <input type="text" id="revisedTarget" class="input-inline" placeholder="e.g., 5,000,000">
+            </div>
+            <div class="revision-row">
+                Key Sales Activity: <input type="text" id="keyActivity" class="input-inline" style="width: 100px;" placeholder="e.g., 10"> activities per week
+            </div>
+        </div>
+
+        <p>
+            By signing below, I hereby acknowledge and fully understand the revised sales target and key sales activity expectations stated above. I also commit to performing my duties to the best of my ability in order to achieve the agreed annual target for 2026.
+        </p>
+    </div>
+
+    <div class="signature-container">
+        <div class="signature-row">
+            
+            <div class="signature-box">
+                <div class="signature-line"></div>
+                <div class="name-title-block">
+                    <span style="color:#6c757d; font-size:12px; display:block; margin-bottom:5px; text-transform:uppercase; font-weight:500;">Employee Acknowledgement</span>
+                    <div class="fixed-name" id="displayEmpName" style="color: #6c757d; font-weight: 300;">(Employee Signature)</div>
+                    <div class="fixed-title" id="displayEmpPosition">-</div>
+                    <div class="fixed-title" id="displayDate" style="margin-top: 5px; font-size: 13px; color:#212529; font-weight:400;">Date: ________________________</div>
+                </div>
+            </div>
+
+            <div class="signature-box">
+                <div class="signature-line"></div>
+                <div class="name-title-block">
+                    <span style="color:#6c757d; font-size:12px; display:block; margin-bottom:5px; text-transform:uppercase; font-weight:500;">LINE MANAGER ACKNOWLEDGEMENT</span>
+                    <div class="fixed-name" style="color: #212529; font-weight: 500;">Vacharavadh Piyarattanamongkol</div>
+                    <div class="fixed-title">Head, Learning and Leadership Solutions</div>
+                    <div class="fixed-title" style="margin-top: 5px; font-size: 13px; color:#212529; font-weight:400;">Date: ________________________</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // ซิงค์ชื่อตัวพิมพ์จากช่อง Input บนลงล่างอินพุตลายเซ็นพนักงาน
+    document.getElementById('empName').addEventListener('input', function(e) {
+        document.getElementById('displayEmpName').innerText = e.target.value || "(Employee Signature)";
+        document.getElementById('displayEmpName').style.color = e.target.value ? "#212529" : "#6c757d";
+        document.getElementById('displayEmpName').style.fontWeight = e.target.value ? "500" : "300";
+    });
+    
+    // ซิงค์ปฏิทินวันที่มาแสดงผลใต้ลายเซ็น
+    document.getElementById('docDate').addEventListener('change', function(e) {
+        if(e.target.value) {
+            const dateObj = new Date(e.target.value);
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('displayDate').innerText = "Date: " + dateObj.toLocaleDateString('en-US', options);
+        } else {
+            document.getElementById('displayDate').innerText = "Date: ________________________";
+        }
+    });
+
+    // ดักจับการเลือกตำแหน่งใน Dropdown เพื่อปรับแต่งข้อความหลักแบบ Dynamic
+    document.getElementById('empPosition').addEventListener('change', function(e) {
+        const selectedValue = e.target.value;
+        const dynamicTargetSpan = document.getElementById('dynamicInitialTarget');
+        
+        if (selectedValue === "Manager, Learning Partner") {
+            dynamicTargetSpan.innerHTML = "Your sales target was initially set at THB 7,000,000.";
+        } else if (selectedValue === "Assistant Manager, Learning Partner") {
+            dynamicTargetSpan.innerHTML = "Your sales target was initially set at THB 5,000,000.";
+        } else {
+            dynamicTargetSpan.innerHTML = "";
+        }
+        
+        document.getElementById('displayEmpPosition').innerText = selectedValue;
+    });
+
+    async function saveDataAndPrint() {
+        // ดึงค่าข้อมูลเพื่อนำมาตรวจสอบ
+        const dateInput = document.getElementById('docDate').value;
+        const targetInput = document.getElementById('revisedTarget').value.trim();
+        const nameInput = document.getElementById('empName').value.trim();
+        const positionInput = document.getElementById('empPosition').value;
+        const activityInput = document.getElementById('keyActivity').value.trim();
+
+        // 🛑 ระบบตรวจสอบความครบถ้วน: ต้องกรอกทุกช่องถึงจะยอมให้ผ่าน
+        if (!nameInput || !positionInput || !dateInput || !targetInput || !activityInput) {
+            alert("⚠️ Please fill in all fields (Employee Name, Position, Date, Revised Sales Target, and Key Sales Activity) before exporting.");
+            return;
+        }
+
+        const webAppUrl = 'https://script.google.com/macros/s/AKfycbye7eJGk4FcgjC_-tut4bhMYKz2CNPp-nTt3qWMGTGs4GR1dInKAGaDQwuL_3e4fvQLng/exec'; 
+        
+        const printBtn = document.getElementById('printBtn');
+        const btnText = document.getElementById('btnText');
+        
+        btnText.innerText = "Saving & Emailing PDF...";
+        printBtn.disabled = true;
+
+        if (webAppUrl) {
+            try {
+                const params = new URLSearchParams();
+                params.append('date', dateInput);
+                params.append('target', targetInput);
+                params.append('name', nameInput);
+                params.append('position', positionInput);
+                params.append('activity', activityInput); // ส่งค่าจำนวนกิจกรรมที่กรอกเองไปที่หลังบ้านจริง
+
+                await fetch(webAppUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    cache: 'no-cache',
+                    body: params
+                });
+            } catch (error) {
+                console.error('Error saving data:', error);
+            }
+        }
+
+        btnText.innerText = "Print / Export to PDF";
+        printBtn.disabled = false;
+        window.print();
+    }
+</script>
+
+</body>
+</html>
